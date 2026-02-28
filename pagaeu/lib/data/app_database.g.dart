@@ -914,9 +914,18 @@ class $PaymentsTable extends Payments with TableInfo<$PaymentsTable, Payment> {
 
 class Payment extends DataClass implements Insertable<Payment> {
   final int id;
+
+  /// Pagamento é geral do CLIENTE (modelo caderneta)
+  /// Ex.: Cliente pagou 30 reais hoje
   final int clientId;
+
+  /// Valor pago em centavos (ex.: R$ 30,00 = 3000)
   final int amountCents;
+
+  /// Data do pagamento (padrão: agora)
   final DateTime paidAt;
+
+  /// Observação opcional (pix, dinheiro, etc)
   final String? note;
   const Payment({
     required this.id,
